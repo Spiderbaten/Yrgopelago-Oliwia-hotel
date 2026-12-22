@@ -7,6 +7,7 @@
   --secondary: #d9c6ae;
 
   --spacing: 1rem;
+  --spacingL: 3rem;
 }
 h1 {
   margin: 0%;
@@ -19,6 +20,7 @@ h2 {
 }
 h3 {
   margin: 0%;
+  font-family: "dm sans";
 }
 p {
   margin: 0%;
@@ -52,8 +54,8 @@ header {
 header.scrolled {
   background-color: var(--background);
 }
-header.hidden {
-  transform: translateY(100%);
+header.hidden:not(:focus-within) {
+  transform: translateY(-100%);
 }
 header:hover {
   background-color: var(--background);
@@ -126,5 +128,70 @@ header:hover {
 
 .main-menu a:not(.book-button):hover::after {
   transform: scaleX(1);
+}
+/*#endregion */
+
+/*#region section1 */
+.section1 {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--spacing) var(--spacingL);
+  justify-content: space-between;
+}
+.section1 img {
+  width: 40vw;
+}
+.section1-text-conteiner {
+  width: 50vw;
+}
+
+/*#endregion*/
+
+/*#region rooms */
+.rooms-section {
+  padding: var(--spacingL);
+  background-color: var(--text);
+  color: var(--background);
+}
+.section-label {
+  color: var(--highlight);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+}
+.rooms-section .section-label {
+  color: var(--background);
+}
+.room-cards {
+  display: flex;
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+.room-card {
+  flex: 1;
+  padding: var(--spacing);
+  background-color: var(--secondary);
+  border-radius: 0.5rem;
+}
+.room-card p {
+  margin-top: var(--spacing);
+}
+/*#endregion */
+
+/*#region spa */
+.spa-section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingL);
+  padding: var(--spacingL);
+  background-color: var(--background);
+}
+.spa-section img {
+  width: 45%;
+  height: 20rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+.spa-text p {
+  margin-bottom: var(--spacing);
 }
 /*#endregion */

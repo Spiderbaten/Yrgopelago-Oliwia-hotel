@@ -1,4 +1,4 @@
-const header = document.querySelector(header);
+const header = document.querySelector("header");
 let lastScroll = Math.max(window.scrollY, 0);
 
 window.addEventListener(
@@ -6,12 +6,12 @@ window.addEventListener(
   () => {
     const currentScroll = Math.max(window.scrollY, 0);
 
-    header.classlist.toggle("scrolled", currentScroll > 0);
+    header.classList.toggle("scrolled", currentScroll > 0);
 
     if (currentScroll > lastScroll && currentScroll > header.offsetHeight) {
-      header.classlist.add("hidden");
+      header.classList.add("hidden");
     } else {
-      header.classlist.remove("hidden");
+      header.classList.remove("hidden");
     }
     lastScroll = currentScroll;
   },

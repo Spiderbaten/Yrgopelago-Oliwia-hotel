@@ -36,6 +36,6 @@
 <video autoplay muted loop playsinline>
     <source src="bilder/hero2.mp4" type="video/mp4">
 </video>
-    
+    <script src="javascript.js"></script>
 </body>
 </html>

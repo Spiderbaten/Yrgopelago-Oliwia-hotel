@@ -1,0 +1,121 @@
+/* #region prep */
+:root {
+  --background: #21483f;
+  --text: #f5efe4;
+  --accent: #f2a58f;
+  --highlight: #d8b77a;
+  --secondary: #d9c6ae;
+
+  --spacing: 1rem;
+}
+h1 {
+  margin: 0%;
+  font-size: 2.7rem;
+  font-family: Fraunces, Georgia, serif;
+}
+h2 {
+  margin: 0%;
+  font-family: Fraunces, Georgia, serif;
+}
+h3 {
+  margin: 0%;
+}
+p {
+  margin: 0%;
+  font-family: "dm sans";
+}
+body {
+  margin: 0%;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--text);
+}
+video {
+  width: 100vw;
+}
+
+/*#endregiopn*/
+
+/*#region header */
+header {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+  transition: background-color 0.4s ease;
+}
+header:hover {
+  background-color: var(--background);
+}
+.logo-conteiner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  color: var(--text);
+  text-align: center;
+}
+.logo-conteiner img {
+  height: 6rem;
+  filter: brightness(0) invert(78%) sepia(31%) saturate(1180%)
+    hue-rotate(318deg) brightness(1.05);
+  mix-blend-mode: normal;
+}
+.logo-text-conteiner p {
+  color: var(--highlight);
+  letter-spacing: 4px;
+}
+.main-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-right: 1.5rem;
+  font-family: "DM Sans", sans-serif;
+}
+.main-menu a {
+  color: var(--text);
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.main-menu .book-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 0.5rem;
+  background-color: var(--highlight);
+  color: var(--background);
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  font-weight: 600;
+}
+.main-menu .book-button:hover {
+  background-color: var(--text);
+  color: var(--background);
+}
+.main-menu a:not(.book-button) {
+  position: relative;
+}
+.main-menu a:not(.book-button)::after {
+  content: "";
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0.8rem;
+  right: 0.8rem;
+  height: 2px;
+  background-color: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.main-menu a:not(.book-button):hover::after {
+  transform: scaleX(1);
+}
+/*#endregion */

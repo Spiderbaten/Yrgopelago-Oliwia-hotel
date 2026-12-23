@@ -24,12 +24,12 @@
         </div>
     </div>
     <nav class="main-menu" aria-label="Main navigation">
-        <a href="">Rooms</a>
-        <a href="">Restaurants &amp; Bars</a>
-        <a href="">Spa</a>
-        <a href="">Experiences</a>
-        <a href="">About</a>
-        <a class="book-button" href="">Book Now <span aria-hidden="true">→</span></a>
+        <a href="#rooms">Rooms</a>
+        <a href="#restaurants">Restaurants &amp; Bars</a>
+        <a href="#spa">Spa</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#about">About</a>
+        <span class="book-button" aria-disabled="true">Book Now <span aria-hidden="true">→</span></span>
     </nav>
 </header>
 
@@ -37,42 +37,53 @@
     <source src="bilder/hero2.mp4" type="video/mp4">
 </video>
 
-<section class="section1" >
-    <img src="bilder/island2.jpg" alt="">
-    <div class="section1-text-conteiner" >
-        <p>WELCOME TO SERAYA ISLAND</p>
-        <h1>Where Paradise
-        Meets Perfection</h1>
-        <h3>Escape to a world of turquoise waters, golden sunsets and unforgettable luxury. Discover your own piece of paradise at Calypso Clove.</h3>
-        <button>Read more </button>
-    </div>
+<section class="section1" id="about">
+        <h2>Calypso Clove </h2>
+        <p>Hidden among the sparkling turquoise waters of the Indian Ocean, Seraya Island is a sanctuary where time slows down and paradise comes to life. From breathtaking ocean views and pristine white-sand beaches to exquisite dining and secluded luxury villas, every moment is designed to be unforgettable. Let the gentle island breeze guide you into a world of pure relaxation, timeless elegance and extraordinary experiences. Your escape to paradise begins at Calypso Clove.</p>
 </section>
 
 <section class="rooms-section" id="rooms">
-    <p class="section-label">STAY WITH US</p>
-    <h2>Our Rooms</h2>
-    <div class="room-cards">
-        <article class="room-card">
-            <h3>Budget Room</h3>
-            <p>A cozy island hideaway for a simple, comfortable stay.</p>
-        </article>
-        <article class="room-card">
-            <h3>Standard Room</h3>
-            <p>A relaxing retreat with space to unwind after a day exploring.</p>
-        </article>
-        <article class="room-card">
-            <h3>Luxury Room</h3>
-            <p>Our most elegant room for a special island escape.</p>
-        </article>
+    <a class="rooms-section-a" href="">
+        <img src="bilder/room2.jpg" alt="">
+        <div class="rooms-section-text" >
+            <h1>Rooms & Suits</h1>
+            <p>DISCOVER ALL</p>
+        </div>
+
+    </a>
+</section>
+
+<section class="dining-section" id="restaurants">
+    <h2>Restaurants &amp; Bars</h2>
+    <div class="dining-cards">
+        <a class="dining-card" href="">
+            <img src="bilder/restutangt1.jpg" alt="Resort restaurant">
+            <h3>Seraya Table</h3>
+            <p>Settle in for leisurely meals inspired by the island. Enjoy the relaxed atmosphere and make time to savor every course.</p>
+            <span class="section-button" aria-disabled="true">Discover</span>
+        </a>
+        <a class="dining-card" href="">
+            <img src="bilder/bar.webp" alt="Resort bar">
+            <h3>Clove Lounge</h3>
+            <p>Unwind over drinks in a comfortable lounge setting. It is an inviting place to end the day and enjoy a quiet evening.</p>
+            <span class="section-button" aria-disabled="true">Discover</span>
+        </a>
+        <a class="dining-card" href="">
+            <img src="bilder/bar-beach.jpg" alt="Beach bar">
+            <h3>Drift Beach Bar</h3>
+            <p>Take in the coast with a refreshing drink by the beach. Sit back, feel the ocean breeze and watch the island sunset.</p>
+            <span class="section-button" aria-disabled="true">Discover</span>
+        </a>
     </div>
 </section>
 
 <section class="spa-section" id="spa">
-    <img src="bilder/island.jpg" alt="Tropical island scenery">
+    <img src="bilder/spa.png" alt=" scenery">
     <div class="spa-text" id="experiences">
         <p class="section-label">SLOW DOWN</p>
         <h2>Spa &amp; Experiences</h2>
         <p>Take a peaceful break, enjoy the island scenery and discover the relaxing side of Calypso Clove.</p>
+        <span class="section-button" aria-disabled="true">Explore More</span>
     </div>
 </section>
 

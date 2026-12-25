@@ -29,6 +29,7 @@ p {
 body {
   margin: 0%;
   overflow-x: hidden;
+  background-color: var(--text);
   color: var(--text);
 }
 a {
@@ -121,6 +122,7 @@ header:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-color: var(--text);
   color: var(--background);
   margin: var(--spacingL) var(--spacing);
   text-align: center;
@@ -345,4 +347,351 @@ footer {
   padding-top: var(--spacing);
   font-size: 0.85rem;
 }
+/*#endregion */
+
+/*#region booking header and stay bar */
+.booking-page {
+  background-color: var(--text);
+  color: var(--background);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+.booking-back {
+  display: inline-block;
+  margin-bottom: var(--spacingL);
+  color: var(--highlight);
+}
+.booking-back:hover {
+  text-decoration: underline;
+}
+.booking-property {
+  padding: 4rem var(--spacingL);
+  color: var(--text);
+  background:
+    linear-gradient(90deg, #12342de8, #12342d55),
+    url("bilder/room2.jpg") center 55% / cover;
+}
+.booking-property h1 {
+  font-size: 3.5rem;
+  margin: 0.5rem 0;
+}
+.booking-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.stay-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: var(--text);
+  color: var(--background);
+  box-shadow: 0 3px 12px #0002;
+}
+.stay-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  padding: 0.75rem var(--spacingL);
+  max-width: 80rem;
+  margin: 0 auto;
+}
+.booking-page button,
+.booking-page input,
+.booking-page select {
+  font: inherit;
+}
+.stay-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  flex: 1;
+  padding: 0.75rem var(--spacing);
+  background-color: #fffaf3;
+  color: var(--background);
+  border: 1px solid var(--secondary);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+.stay-control span {
+  font-size: 0.8rem;
+}
+.stay-control:hover {
+  border-color: var(--background);
+}
+.stay-caption {
+  color: var(--background);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.edit-stay,
+.dialog-actions button,
+.room-price button {
+  padding: 0.8rem 1.2rem;
+  border: 0;
+  background-color: var(--highlight);
+  color: var(--background);
+  font-weight: 700;
+}
+.edit-stay,
+.dialog-actions button {
+  cursor: pointer;
+}
+
+/*#endregion */
+
+/*#region booking rooms */
+.booking-main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--spacingL);
+}
+.booking-heading h2 {
+  font-size: 3rem;
+  margin-top: 0.4rem;
+}
+.rate-tabs {
+  display: flex;
+  gap: var(--spacing);
+  margin-top: var(--spacingL);
+  border-bottom: 1px solid var(--secondary);
+}
+.rate-tab {
+  padding: 0.8rem var(--spacing);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--background);
+  cursor: pointer;
+}
+.rate-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+#rate-regular:checked ~ .rate-tabs label[for="rate-regular"],
+#rate-package:checked ~ .rate-tabs label[for="rate-package"] {
+  border-bottom-color: var(--background);
+  font-weight: 700;
+}
+#rate-regular:focus-visible ~ .rate-tabs label[for="rate-regular"],
+#rate-package:focus-visible ~ .rate-tabs label[for="rate-package"] {
+  outline: 2px solid var(--background);
+}
+.package-price,
+.package-note,
+.package-description {
+  display: none;
+}
+.booking-main:has(#rate-package:checked) .regular-price {
+  display: none;
+}
+.booking-main:has(#rate-package:checked) .package-price,
+.booking-main:has(#rate-package:checked) .package-note,
+.booking-main:has(#rate-package:checked) .package-description {
+  display: block;
+}
+.package-note {
+  color: var(--background);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.availability,
+.booking-note {
+  margin: var(--spacing) 0;
+  font-size: 0.9rem;
+}
+.booking-room-list {
+  display: grid;
+  gap: var(--spacing);
+}
+.booking-room-card {
+  display: grid;
+  grid-template-columns: 19rem 1fr 12rem;
+  background-color: #fffaf3;
+  border: 1px solid var(--secondary);
+}
+.room-gallery {
+  position: relative;
+  min-height: 13rem;
+}
+.room-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.room-gallery button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--background);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gallery-prev {
+  left: 0.5rem;
+}
+.gallery-next {
+  right: 0.5rem;
+}
+.gallery-count {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--background);
+  color: var(--text);
+  font-size: 0.8rem;
+}
+.room-info,
+.room-price {
+  padding: var(--spacing);
+}
+.room-info h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.8rem;
+  margin: 0.4rem 0;
+}
+.room-info p {
+  line-height: 1.5;
+}
+.room-detail {
+  margin-top: var(--spacing);
+  font-size: 0.9rem;
+}
+.room-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-left: 1px solid var(--secondary);
+}
+.nightly-price {
+  font-size: 1.4rem;
+}
+.room-price button {
+  margin-top: var(--spacing);
+  border-radius: 2rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.room-price button:hover {
+  background-color: var(--background);
+  color: var(--text);
+}
+
+/*#endregion */
+
+/*#region booking calendar */
+.stay-dialog {
+  width: 30rem;
+  max-width: calc(100vw - 3rem);
+  padding: var(--spacingL);
+  border: 1px solid var(--secondary);
+  border-radius: 1rem;
+  background-color: var(--text);
+  color: var(--background);
+}
+.stay-dialog::backdrop {
+  background: #0008;
+}
+.dialog-dates,
+.dialog-actions {
+  display: flex;
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+.dialog-dates label {
+  display: grid;
+  flex: 1;
+  gap: 0.4rem;
+}
+.dialog-dates input,
+.dialog-dates select {
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--secondary);
+  color: var(--background);
+  background: #fffaf3;
+}
+.dialog-actions {
+  justify-content: flex-end;
+}
+.calendar-selection,
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+}
+.calendar-selection {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing);
+  margin: var(--spacing) 0;
+}
+.calendar-selection button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  border: 1px solid var(--secondary);
+  border-radius: 0.5rem;
+  background: #fffaf3;
+  color: var(--background);
+  cursor: pointer;
+}
+.calendar-selection button.active {
+  border-color: var(--background);
+  background: var(--secondary);
+}
+.calendar-selection span,
+.calendar-weekdays {
+  font-size: 0.8rem;
+}
+.calendar-month {
+  margin: var(--spacing) 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.4rem;
+}
+.calendar-weekdays,
+.calendar-days {
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 0.2rem;
+}
+.calendar-weekdays {
+  margin-bottom: 0.5rem;
+}
+.calendar-days button {
+  min-height: 2.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--background);
+  cursor: pointer;
+}
+.calendar-days button:hover:not(:disabled),
+.calendar-days button.selected {
+  background: var(--background);
+  color: var(--text);
+}
+.calendar-days button.in-stay {
+  background: #e8dccb;
+}
+.calendar-days button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /*#endregion */

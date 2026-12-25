@@ -29,7 +29,7 @@
         <a class="hover-underline" href="#spa">Spa</a>
         <a class="hover-underline" href="#experiences">Experiences</a>
         <a class="hover-underline" href="#about">About</a>
-        <span class="book-button" aria-disabled="true">Book Now <span aria-hidden="true">→</span></span>
+        <a class="book-button" href="booking.php">Book Now <span aria-hidden="true">→</span></a>
     </nav>
 </header>
 

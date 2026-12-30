@@ -56,8 +56,11 @@ $pdo->exec("INSERT or ignore into features(ID, name, category, tier, price)
 
 ");
 
+$pdo->exec("UPDATE rooms set img = 'bilder/room3.jpg' where id =1;
+    update rooms set img = 'bilder/room.jpg' where id = 2;
+    update rooms set img = 'bilder/room-lyx.jpg' where id = 3;");
 
-
-$pdo->exec("UPDATE rooms set package_price = 20 where id =1;
-    update rooms set package_price =25 where id = 2;
-    update rooms set package_price = 30 where id = 3;");
+$pdo->exec("UPDATE rooms set roomText = 'A comfortable and cozy room with all the essentials for a relaxing stay.' where id =1;
+UPDATE rooms set roomText = 'A simple and affordable room, perfect for guests looking for a comfortable place to rest.' where id =2;
+UPDATE rooms set roomText = 'A spacious and elegant room with premium amenities, stylish décor, and extra comfort for a special stay.' where id =3;
+");

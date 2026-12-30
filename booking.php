@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/database/db.php';
 
-$rooms = $pdo->query("SELECT id, name, price, package_price FROM rooms ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
+$rooms = $pdo->query("SELECT * FROM rooms ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 
 $tomorrow = date('Y-m-d', strtotime('+1 day'));
 
@@ -133,12 +133,13 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
             <?php foreach ($rooms as $room): ?>
                 <article class="booking-room-card">
                     <div class="room-gallery">
-                        <img src="bilder/room.jpg" alt="Room preview">
+                        <img src="<?= $room['img'] ?>" alt="Room preview">
                     </div>
                     <div class="room-info">
-                        <p class="booking-label">SINGLE ROOM</p>
+                        <p class="booking-label">1 GUEST · SINGLE ROOM</p>
                         <h3><?= $room['name'] ?> Room</h3>
-                        <p>1 guest · Single bed</p>
+                        
+                        <p><?= $room['roomText'] ?></p>
                         <p class="package-note">Stay & Spa Package · Includes spa access with your room.</p>
                     </div>
                     <div class="room-price">

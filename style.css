@@ -520,7 +520,7 @@ footer {
   font-size: 1.5rem;
   margin-top: 2rem;
 }
-.room-price button {
+.room-price a {
   width: 100%;
   margin-top: 0.6rem;
   padding: 0.85rem;
@@ -532,7 +532,7 @@ footer {
   font-weight: 700;
   font-family: "DM Sans", Arial, sans-serif;
 }
-.room-price button:hover {
+.room-price a:hover {
   background: var(--background);
   color: var(--text);
 }

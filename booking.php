@@ -162,7 +162,7 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
                         <strong class="nightly-price regular-price"><?= $room['price'] ?> credits</strong>
                         <strong class="nightly-price package-price"><?= $room['package_price'] ?> credits</strong>
                         <span>per night</span>
-                        <button type="button" disabled>Select Room</button>
+                        <a href="book-form.php" disabled>Select Room</a>
                     </div>
                 </article>
             <?php endforeach; ?>

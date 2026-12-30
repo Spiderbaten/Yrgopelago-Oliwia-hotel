@@ -55,3 +55,9 @@ $pdo->exec("INSERT or ignore into features(ID, name, category, tier, price)
         (7, 'all-inclusive spa' , 'experiences', 'premium' , 10)
 
 ");
+
+
+
+$pdo->exec("UPDATE rooms set package_price = 20 where id =1;
+    update rooms set package_price =25 where id = 2;
+    update rooms set package_price = 30 where id = 3;");

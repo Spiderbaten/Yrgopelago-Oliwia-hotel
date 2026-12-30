@@ -17,3 +17,11 @@ window.addEventListener(
   },
   { passive: true },
 );
+
+function openCalender() {
+  document.getElementById("calendar").style.display = "block";
+}
+document.getElementById("cancel").onclick = () =>
+  (document.getElementById("calendar").style.display = "none");
+document.getElementById("save").onclick = () =>
+  (document.getElementById("calendar").style.display = "none");

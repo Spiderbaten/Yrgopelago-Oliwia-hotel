@@ -1,3 +1,23 @@
+<?php
+require_once __DIR__ . '/database/db.php';
+
+$rooms = $pdo->query("SELECT id, name, price, package_price FROM rooms ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
+
+$tomorrow = date('Y-m-d', strtotime('+1 day'));
+
+$arrive = $_GET['arrive'] ?? $tomorrow;
+$depart = $_GET['depart'] ?? date('Y-m-d', strtotime('+8 days'));
+$mode = $_GET['mode'] ?? 'arrive';
+
+$month = $_GET['month'] ?? date('Y-m-01', strtotime($arrive));
+
+$days = date('t', strtotime($month));
+$start = date('w', strtotime($month));
+
+$previous = date('Y-m-01', strtotime($month . ' -1 month'));
+$next = date('Y-m-01', strtotime($month . ' +1 month'));
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,28 +26,95 @@
     <title>Book a Stay | Calypso Clove</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
 </head>
+
+
 <body class="booking-page">
     <section class="booking-property">
         <a class="booking-back" href="MainPage.php">← Back to resort</a>
-        <p class="booking-label">ISLAND RESORT &amp; SPA</p>
+        <p class="booking-label">ISLAND RESORT & SPA</p>
         <h1><a href="MainPage.php">Calypso Clove</a></h1>
         <p>Seraya Island, Indian Ocean</p>
     </section>
 
-    <div class="stay-bar">
-        <div class="stay-bar-inner">
-            <p class="stay-caption">Choose your stay dates</p>
-            <button type="button" class="stay-control" data-edit="arrival">
-                <span>Check-in</span><strong id="arrival-label">Sun, Jan 10, 2027</strong>
-            </button>
-            <button type="button" class="stay-control" data-edit="departure">
-                <span>Check-out</span><strong id="departure-label">Sat, Jan 16, 2027</strong>
-            </button>
-        </div>
+<div class="date-bar">
+    <div class="date-bar-inner">
+        <p class="date-caption">Choose your stay dates</p>
+        <button class="date-button" type="button" onclick="openCalender('arrive')" >Check-in <?= $arrive ?> </button>
+        <button class="date-button" type="button" onclick="openCalender('depart')" > Check-out <?= $depart ?> </button>
     </div>
+</div>
+
+<div class="calendar" id="calendar">
+            <h3><?= date('F Y', strtotime($month)) ?></h3>
+
+
+    <form class="months" method="GET">
+        <button name="month" value="<?= $previous ?>">⬅ Previous</button>
+        <button name="month" value="<?= $next ?>">Next ➡</button>
+    </form>
+
+    <div class="calendar-grid">
+
+       <p>Mon</p>
+        <p>Tue</p>
+        <p>Wed</p>
+        <p>Thu</p>
+        <p>Fri</p>
+        <p>Sat</p>
+        <p>Sun</p>
+
+        <?php  
+
+         for ($i = 1; $i < $start; $i++): ?>
+            <span></span>
+        <?php endfor;
+
+         for ($day = 1; $day <= $days; $day++) {
+
+        $date = date('Y-m-d', strtotime($month . ' +' . ($day - 1) . ' days'));
+        
+        if ($date == $arrive || $date == $depart) {
+            $class = 'selected';
+        } elseif ($date > $arrive && $date < $depart) {
+            $class = 'in-stay';
+        } else {
+            $class = '';
+        }
+
+        if ($mode == 'arrive') {
+            $newArrive = $date;
+            $newDepart = $depart;
+            $newMode = 'depart';
+        } else {
+            $newArrive = $arrive;
+            $newDepart = $date;
+            $newMode = 'arrive';
+        }
+
+            if (($mode == 'arrive' && $date < $tomorrow) ||
+                ($mode == 'depart' && $date <= $arrive)) {
+                echo "<span class='disabled'>$day</span>";
+            } else {
+                echo "<a class='$class' href='?arrive=$newArrive&depart=$newDepart&mode=$newMode&month=$month#calendar'>$day</a>";
+            }
+            }
+    ?>
+
+    </div>
+
+        <p class="checkin-time" >Check-in at 11:00 · Check-out at 15:00</p>
+
+        <div class="calender-actions">
+            <button type="button" id="cancel">Cancel</button>
+            <button type="button" id="save">Save details</button>
+        </div>
+
+    </div>
+</div>
 
     <main class="booking-main">
         <div class="booking-heading">
@@ -38,128 +125,73 @@
         <input class="rate-choice" type="radio" name="rate" id="rate-package">
         <div class="rate-tabs">
             <label class="rate-tab" for="rate-regular">Regular Rates</label>
-            <label class="rate-tab" for="rate-package">Deals &amp; Packages</label>
+            <label class="rate-tab" for="rate-package">Deals & Packages</label>
         </div>
-        <p class="availability">3 room types available · Sample availability</p>
+        <p class="availability"><?= count($rooms) ?> room types</p>
+
         <div class="booking-room-list">
-            <article class="booking-room-card" data-nightly="50">
-                <div class="room-gallery" data-images="bilder/room.jpg,bilder/room2.jpg">
-                    <img src="bilder/room.jpg" alt="Budget room preview">
-                    <button type="button" class="gallery-prev" aria-label="Previous budget room photo">‹</button>
-                    <button type="button" class="gallery-next" aria-label="Next budget room photo">›</button>
-                    <span class="gallery-count">1 / 2</span>
-                </div>
-                <div class="room-info">
-                    <p class="booking-label">SINGLE ROOM</p>
-                    <h3>Budget Room</h3>
-                    <p>A cozy island retreat with everything you need for a comfortable stay.</p>
-                    <p class="package-note">Stay &amp; Spa Package · Includes spa access with your room.</p>
-                    <p class="room-detail">1 guest · Single bed</p>
-                </div>
-                <div class="room-price">
-                    <strong class="nightly-price regular-price">50 credits</strong>
-                    <strong class="nightly-price package-price">65 credits</strong><span>per night</span>
-                    <button type="button" disabled>Select Room</button>
-                </div>
-            </article>
-            <article class="booking-room-card" data-nightly="80">
-                <div class="room-gallery" data-images="bilder/room2.jpg,bilder/room.jpg">
-                    <img src="bilder/room2.jpg" alt="Standard room preview">
-                    <button type="button" class="gallery-prev" aria-label="Previous standard room photo">‹</button>
-                    <button type="button" class="gallery-next" aria-label="Next standard room photo">›</button>
-                    <span class="gallery-count">1 / 2</span>
-                </div>
-                <div class="room-info">
-                    <p class="booking-label">SINGLE ROOM</p>
-                    <h3>Standard Room</h3>
-                    <p>A relaxing retreat with a little more space to unwind after exploring the island.</p>
-                    <p class="package-note">Stay &amp; Spa Package · Includes spa access with your room.</p>
-                    <p class="room-detail">1 guest · Single bed</p>
-                </div>
-                <div class="room-price">
-                    <strong class="nightly-price regular-price">80 credits</strong>
-                    <strong class="nightly-price package-price">95 credits</strong><span>per night</span>
-                    <button type="button" disabled>Select Room</button>
-                </div>
-            </article>
-            <article class="booking-room-card" data-nightly="150">
-                <div class="room-gallery" data-images="bilder/room2.jpg,bilder/room.jpg">
-                    <img src="bilder/room2.jpg" alt="Luxury room preview">
-                    <button type="button" class="gallery-prev" aria-label="Previous luxury room photo">‹</button>
-                    <button type="button" class="gallery-next" aria-label="Next luxury room photo">›</button>
-                    <span class="gallery-count">1 / 2</span>
-                </div>
-                <div class="room-info">
-                    <p class="booking-label">SINGLE ROOM</p>
-                    <h3>Luxury Room</h3>
-                    <p>Our most elegant room, designed for a peaceful and indulgent island escape.</p>
-                    <p class="package-note">Stay &amp; Spa Package · Includes spa access with your room.</p>
-                    <p class="room-detail">1 guest · Single bed</p>
-                </div>
-                <div class="room-price">
-                    <strong class="nightly-price regular-price">150 credits</strong>
-                    <strong class="nightly-price package-price">170 credits</strong><span>per night</span>
-                    <button type="button" disabled>Select Room</button>
-                </div>
-            </article>
+            <?php foreach ($rooms as $room): ?>
+                <article class="booking-room-card">
+                    <div class="room-gallery">
+                        <img src="bilder/room.jpg" alt="Room preview">
+                    </div>
+                    <div class="room-info">
+                        <p class="booking-label">SINGLE ROOM</p>
+                        <h3><?= $room['name'] ?> Room</h3>
+                        <p>1 guest · Single bed</p>
+                        <p class="package-note">Stay & Spa Package · Includes spa access with your room.</p>
+                    </div>
+                    <div class="room-price">
+                        <strong class="nightly-price regular-price"><?= $room['price'] ?> credits</strong>
+                        <strong class="nightly-price package-price"><?= $room['package_price'] ?> credits</strong>
+                        <span>per night</span>
+                        <button type="button" disabled>Select Room</button>
+                    </div>
+                </article>
+            <?php endforeach; ?>
         </div>
     </main>
 
-    <dialog class="stay-dialog" id="stay-dialog" aria-labelledby="calendar-title">
-        <form id="stay-form">
-            <h2 id="calendar-title">Select stay dates</h2>
-            <div class="calendar-selection">
-                <button type="button" data-calendar-mode="arrival"><span>Check-in</span><strong id="draft-arrival"></strong></button>
-                <button type="button" data-calendar-mode="departure"><span>Check-out</span><strong id="draft-departure"></strong></button>
-            </div>
-            <h3 class="calendar-month">January 2027</h3>
-            <div class="calendar-weekdays" aria-hidden="true">
-                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-            </div>
-            <div class="calendar-days" id="calendar-days"></div>
-            <p class="booking-note">Check-in at 15:00 · Check-out at 11:00</p>
-            <p class="booking-note" id="stay-error" role="alert"></p>
-            <div class="dialog-actions">
-                <button type="button" id="cancel-stay">Cancel</button>
-                <button type="submit">Save Details</button>
-            </div>
-        </form>
-    </dialog>
 
-    <footer class="booking-footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="bilder/logo/flower.png" alt="">
-                <div><h2>Calypso Clove</h2><p>Island Resort &amp; Spa</p></div>
+ <footer >
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="bilder/logo/flower.png" alt="">
+            <div>
+                <h2>Calypso Clove</h2>
+                <p>Island Resort & Spa</p>
             </div>
-            <nav class="footer-links" aria-label="Resort information">
-                <div class="footer-column">
-                    <h3>Our Resort</h3>
-                    <a href="MainPage.php#about">About Us</a>
-                    <a href="#footer-contact">Contact Us</a>
-                </div>
-                <div class="footer-column">
-                    <h3>Guest Information</h3>
-                    <a>Accessibility</a>
-                    <a>Frequently Asked Questions</a>
-                </div>
-                <div class="footer-column">
-                    <h3>Policies</h3>
-                    <a>Legal</a>
-                    <a>Privacy Policy</a>
-                </div>
-                <div class="footer-column">
-                    <h3>Media &amp; Responsibility</h3>
-                    <a>Press Offices</a>
-                    <a>Sustainability</a>
-                </div>
-            </nav>
         </div>
-        <div class="footer-bottom">
-            <p id="footer-contact">Seraya Island, Indian Ocean</p>
-            <p>&copy; <?php echo date('Y'); ?> Calypso Clove. All rights reserved.</p>
-        </div>
-    </footer>
-    <script src="booking.js"></script>
+        <nav class="footer-links" aria-label="Resort information">
+            <div class="footer-column">
+                <h3>Our Resort</h3>
+                <a href="#about">About Us</a>
+                <a href="#footer-contact">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Guest Information</h3>
+                <a>Accessibility</a>
+                <a>Frequently Asked Questions</a>
+            </div>
+            <div class="footer-column">
+                <h3>Policies</h3>
+                <a>Legal</a>
+                <a>Privacy Policy</a>
+            </div>
+            <div class="footer-column">
+                <h3>Media & Responsibility</h3>
+                <a>Press Offices</a>
+                <a>Sustainability</a>
+            </div>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <p id="footer-contact">Seraya Island, Indian Ocean</p>
+        <p>© <?php echo date('Y'); ?> Calypso Clove. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="javascript.js"></script>
+
 </body>
 </html>

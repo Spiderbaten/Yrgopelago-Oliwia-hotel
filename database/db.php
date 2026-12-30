@@ -64,3 +64,6 @@ $pdo->exec("UPDATE rooms set roomText = 'A comfortable and cozy room with all th
 UPDATE rooms set roomText = 'A simple and affordable room, perfect for guests looking for a comfortable place to rest.' where id =2;
 UPDATE rooms set roomText = 'A spacious and elegant room with premium amenities, stylish décor, and extra comfort for a special stay.' where id =3;
 ");
+$pdo->exec("UPDATE rooms SET package_price = 20 WHERE id = 1;
+    UPDATE rooms SET package_price = 25 WHERE id = 2;
+    UPDATE rooms SET package_price = 30 WHERE id = 3;");

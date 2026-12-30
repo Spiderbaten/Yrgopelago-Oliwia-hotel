@@ -456,11 +456,9 @@ footer {
 .package-note {
   display: none;
 }
-
 .booking-main:has(#rate-package:checked) .regular-price {
   display: none;
 }
-
 .booking-main:has(#rate-package:checked) .package-price,
 .booking-main:has(#rate-package:checked) .package-note {
   display: block;

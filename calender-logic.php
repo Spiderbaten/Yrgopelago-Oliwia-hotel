@@ -1,48 +1,68 @@
 <?php 
 require_once __DIR__ . '/database/db.php';
 
+$minDate = '2027-01-01';
+$maxDate = '2027-01-31';
+
 $tomorrow = date('Y-m-d', strtotime('+1 day'));
-$arrive = $tomorrow;
-$depart = date('Y-m-d', strtotime('+8 days'));
+$arrive = '2027-01-01';
+$depart = '2027-01-02';
 $mode = 'arrive';
 
-if (isset($_GET['arrive']) && strtotime($_GET['arrive'])) {
-    $arrive = date('Y-m-d', strtotime($_GET['arrive']));
+if (isset($_GET['arrive'])) {
+    $date = $_GET['arrive'];
+
+    if ($date >= $minDate && $date <= $maxDate) {
+        $arrive = $date;
+    }
 }
-if (isset($_GET['depart']) && strtotime($_GET['depart'])) {
-    $depart = date('Y-m-d', strtotime($_GET['depart']));
+if (isset($_GET['depart'])) {
+    $date = $_GET['depart'];
+
+    if ($date >= $minDate && $date <= $maxDate) {
+        $depart = $date;
+    }
 }
+
 if (isset($_GET['mode']) && $_GET['mode'] == 'depart') {
     $mode = 'depart';
 }
 
-if ($mode == 'arrive') {
+if ($mode === 'arrive') {
     $picked = $arrive;
 } else {
     $picked = $depart;
 }
-if (isset($_GET['picked']) && strtotime($_GET['picked'])) {
-    $picked = date('Y-m-d', strtotime($_GET['picked']));
-}
 
+if (isset($_GET['picked'])) {
+    $date = $_GET['picked'];
+
+    if ($date >= $minDate && $date <= $maxDate) {
+        $picked = $date;
+    }
+}
 $saveArrive = $arrive;
 $saveDepart = $depart;
+
 if ($mode == 'arrive') {
     $saveArrive = $picked;
 } else {
     $saveDepart = $picked;
 }
+
 if ($saveDepart <= $saveArrive) {
-    $saveDepart = date('Y-m-d', strtotime($saveArrive . ' +1 day'));
+    $nextDay = date('Y-m-d', strtotime($saveArrive . ' +1 day'));
+
+    if ($nextDay <= $maxDate) {
+        $saveDepart = $nextDay;
+    }
 }
 
-$month = date('Y-m-01', strtotime($picked));
-if (isset($_GET['month']) && strtotime($_GET['month'])) {
-    $month = date('Y-m-01', strtotime($_GET['month']));
-}
+$month = '2027-01-01';
 
-$days = date('t', strtotime($month));
+$days = 31;
 $start = date('N', strtotime($month));
-$previous = date('Y-m-01', strtotime($month . ' -1 month'));
-$next = date('Y-m-01', strtotime($month . ' +1 month'));
+
+$minDate = '2027-01-01';
+$maxDate = '2027-01-31';
 ?>

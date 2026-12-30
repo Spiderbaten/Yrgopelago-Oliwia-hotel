@@ -1,7 +1,7 @@
 <?php
 
-require_once __DIR__ . '/booking-logic.php';
 require_once __DIR__ . '/calender-logic.php';
+require_once __DIR__ . '/booking-logic.php';
 
 
 ?>
@@ -37,20 +37,8 @@ require_once __DIR__ . '/calender-logic.php';
     <?php if (isset($_GET['mode'])): ?>
         style="display:block"
     <?php endif; ?>
->
-        <h3><?= date('F Y', strtotime($month)) ?></h3>
-
-        <form class="months" method="GET" action="#calendar">
-            <input type="hidden" name="arrive" value="<?= $arrive ?>">
-            <input type="hidden" name="depart" value="<?= $depart ?>">
-            <input type="hidden" name="mode" value="<?= $mode ?>">
-            <input type="hidden" name="picked" value="<?= $picked ?>">
-            <input type="hidden" name="room" value="<?= $roomId ?>">
-            <input type="hidden" name="rate" value="<?= $rate ?>">
-
-            <button name="month" value="<?= $previous ?>">⬅ Previous</button>
-            <button name="month" value="<?= $next ?>">Next ➡</button>
-        </form>
+    >
+           <h3>January 2027</h3>
 
         <div class="calendar-grid">
             <p>Mon</p>
@@ -78,13 +66,14 @@ require_once __DIR__ . '/calender-logic.php';
                 if (($mode == 'arrive' && $date < $tomorrow) || ($mode == 'depart' && $date < $arrive)): ?>
                     <span class="disabled <?= $class ?>"><?= $day ?></span>
                 <?php else: ?>
-                    <a class="<?= $class ?>" href="?<?= $keep ?>mode=<?= $mode ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>&picked=<?= $date ?>&month=<?= $month ?>#calendar"><?= $day ?></a>
+                    <a class="<?= $class ?>" href="?<?= $keep ?>&mode=<?= $mode ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>&picked=<?= $date ?>&month=<?= $month ?>#calendar"><?= $day ?></a>
                 <?php endif; 
              endfor; ?>
         </div>
 
-        <p class="checkin-time">Check-in at 11:00 · Check-out at 15:00</p>
-
+        <p class="checkin-time">
+            Check-in at 15:00 · Check-out at 11:00
+        </p>
         <div class="calender-actions">
             <a href="?<?= $keep ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>">Cancel</a>
             <a href="?<?= $keep ?>&arrive=<?= $saveArrive ?>&depart=<?= $saveDepart ?>">Save details</a>
@@ -92,10 +81,15 @@ require_once __DIR__ . '/calender-logic.php';
 </div>
 
 
+
+
+
 <form method="post" class="guest-form">
     <h2><?= htmlspecialchars($room['name']) ?> room</h2>
-    <p>Check-in <?= $arrive ?> at 15:00<br>Check-out <?= $depart ?> at 11:00</p>
-
+    <p>
+        Check-in <?= htmlspecialchars($arrive) ?> at 15:00<br>
+        Check-out <?= htmlspecialchars($depart) ?> at 11:00
+    </p>
     <h3>Features</h3>
     <?php foreach ($features as $feature): ?>
         <label class="feature">

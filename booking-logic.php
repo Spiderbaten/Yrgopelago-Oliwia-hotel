@@ -11,13 +11,19 @@ $stmt-> execute([':id' => $roomId]);
 $room =$stmt->fetch(PDO::FETCH_ASSOC);
 
 
+$arrive = '2027-01-01';
+$depart = '2027-01-02';
+
 if (isset($_GET['arrive'])) {
     $arrive = $_GET['arrive'];
 }
+
 if (isset($_GET['depart'])) {
     $depart = $_GET['depart'];
 }
+
 $nights = round((strtotime($depart) - strtotime($arrive)) / 86400);
+
 
 $rate = 'regular';
 if(isset($_GET['rate']) && $_GET['rate'] == 'package'){

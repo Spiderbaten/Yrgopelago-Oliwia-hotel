@@ -156,7 +156,7 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
                         <p class="booking-label">1 GUEST · SINGLE ROOM</p>
                         <h3><?= $room['name'] ?> Room</h3>
                         <p><?= $room['roomText'] ?></p>
-                        <p class="package-note">Stay & Spa Package · Includes spa access with your room.</p>
+                        <p class="package-note">Sty & Spa Package · Includes spa access with your room.</p>
                     </div>
                     <div class="room-price">
                         <strong class="nightly-price regular-price"><?= $room['price'] ?> credits</strong>

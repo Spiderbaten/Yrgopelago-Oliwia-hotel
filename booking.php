@@ -4,51 +4,10 @@ require_once __DIR__ . '/database/db.php';
 $rooms = $pdo->query("SELECT * FROM rooms ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 
 //defalut värden
-$tomorrow = date('Y-m-d', strtotime('+1 day'));
-$arrive = $tomorrow;
-$depart = date('Y-m-d', strtotime('+8 days'));
-$mode = 'arrive';
+require_once __DIR__ . '/calender-logic.php'
 
-if (isset($_GET['arrive']) && strtotime($_GET['arrive'])) {
-    $arrive = date('Y-m-d', strtotime($_GET['arrive']));
-}
-if (isset($_GET['depart']) && strtotime($_GET['depart'])) {
-    $depart = date('Y-m-d', strtotime($_GET['depart']));
-}
-if (isset($_GET['mode']) && $_GET['mode'] == 'depart') {
-    $mode = 'depart';
-}
-
-if ($mode == 'arrive') {
-    $picked = $arrive;
-} else {
-    $picked = $depart;
-}
-if (isset($_GET['picked']) && strtotime($_GET['picked'])) {
-    $picked = date('Y-m-d', strtotime($_GET['picked']));
-}
-
-$saveArrive = $arrive;
-$saveDepart = $depart;
-if ($mode == 'arrive') {
-    $saveArrive = $picked;
-} else {
-    $saveDepart = $picked;
-}
-if ($saveDepart <= $saveArrive) {
-    $saveDepart = date('Y-m-d', strtotime($saveArrive . ' +1 day'));
-}
-
-$month = date('Y-m-01', strtotime($picked));
-if (isset($_GET['month']) && strtotime($_GET['month'])) {
-    $month = date('Y-m-01', strtotime($_GET['month']));
-}
-
-$days = date('t', strtotime($month));
-$start = date('N', strtotime($month));
-$previous = date('Y-m-01', strtotime($month . ' -1 month'));
-$next = date('Y-m-01', strtotime($month . ' +1 month'));
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +76,7 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
                     $class = 'in-stay';
                 }
 
-                if (($mode == 'arrive' && $date < $tomorrow) || ($mode == 'depart' && $date <= $arrive)): ?>
+                if (($mode == 'arrive' && $date < $tomorrow) || ($mode == 'depart' && $date < $arrive)): ?>
                     <span class="disabled <?= $class ?>"><?= $day ?></span>
                 <?php else: ?>
                     <a class="<?= $class ?>" href="?mode=<?= $mode ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>&picked=<?= $date ?>&month=<?= $month ?>#calendar"><?= $day ?></a>
@@ -131,7 +90,7 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
             <a href="?arrive=<?= $arrive ?>&depart=<?= $depart ?>">Cancel</a>
             <a href="?arrive=<?= $saveArrive ?>&depart=<?= $saveDepart ?>">Save details</a>
         </div>
-    </div>
+</div>
 
     <main class="booking-main">
         <div class="booking-heading">
@@ -162,7 +121,10 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
                         <strong class="nightly-price regular-price"><?= $room['price'] ?> credits</strong>
                         <strong class="nightly-price package-price"><?= $room['package_price'] ?> credits</strong>
                         <span>per night</span>
-                        <a href="book-form.php" disabled>Select Room</a>
+                        <a class="regular-select" href="book-form.php?room=<?= $room['ID'] ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>&rate=regular " >Select Room</a>
+                        <a class="package-select" href="book-form.php?room=<?= $room['ID'] ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>&rate=package">Select Package</a>                   
+                     </div>
+
                     </div>
                 </article>
             <?php endforeach; ?>

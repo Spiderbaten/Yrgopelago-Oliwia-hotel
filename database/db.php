@@ -29,12 +29,20 @@ $pdo->exec("CREATE TABLE if not exists bookings(
 ");
 
 $pdo->exec("CREATE Table if not exists features(
-    id integer priamry key,
+    id integer primary key,
     name text not null,
     category text not null,
     tier text not null, 
     price integer not null )
 ");
+
+$pdo->exec("DELETE FROM features
+    WHERE rowid NOT IN (
+        SELECT MIN(rowid) FROM features GROUP BY id
+    )
+");
+
+$pdo->exec("CREATE UNIQUE INDEX IF NOT EXISTS features_id_unique ON features(id)");
 
 $pdo->exec("CREATE tABLE if not exists booking_features(
     booking_id integer not null,
@@ -67,3 +75,5 @@ UPDATE rooms set roomText = 'A spacious and elegant room with premium amenities,
 $pdo->exec("UPDATE rooms SET package_price = 20 WHERE id = 1;
     UPDATE rooms SET package_price = 25 WHERE id = 2;
     UPDATE rooms SET package_price = 30 WHERE id = 3;");
+
+

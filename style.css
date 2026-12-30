@@ -456,12 +456,17 @@ footer {
 .package-note {
   display: none;
 }
-.booking-main:has(#rate-package:checked) .regular-price {
+.booking-main:has(#rate-package:checked) .regular-price,
+.booking-main:has(#rate-package:checked) .regular-select {
   display: none;
 }
 .booking-main:has(#rate-package:checked) .package-price,
-.booking-main:has(#rate-package:checked) .package-note {
+.booking-main:has(#rate-package:checked) .package-note,
+.booking-main:has(#rate-package:checked) .package-select {
   display: block;
+}
+.package-select {
+  display: none;
 }
 .availability {
   margin: 2rem 0 1rem;
@@ -620,3 +625,53 @@ footer {
   background-color: var(--secondary);
 }
 /* #endregion */
+
+.guest-form {
+  max-width: 480px;
+  margin: 40px auto;
+  font-family: "DM Sans", sans-serif;
+}
+.guest-form h2 {
+  font-family: "Fraunces", serif;
+  margin-bottom: 8px;
+}
+.guest-form h3 {
+  margin: 24px 0 12px;
+}
+.guest-form label {
+  display: block;
+  margin-bottom: 12px;
+}
+.guest-form input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid #ccd8d5;
+  border-radius: 6px;
+}
+.guest-form .feature {
+  display: flex;
+  gap: 10px;
+}
+.guest-form .feature span {
+  margin-left: auto;
+}
+.guest-form .total {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.guest-form button {
+  padding: 12px 20px;
+  margin-right: 8px;
+  border: 1px solid #1f4d47;
+  border-radius: 6px;
+  background: white;
+  color: #1f4d47;
+  cursor: pointer;
+}
+.guest-form button[name="book"] {
+  background: #1f4d47;
+  color: white;
+}

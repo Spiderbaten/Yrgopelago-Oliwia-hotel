@@ -548,6 +548,7 @@ footer {
   font-weight: 700;
   font-size: 1rem;
   border: none;
+  cursor: pointer;
 }
 .calendar {
   display: none;
@@ -604,7 +605,7 @@ footer {
   justify-content: space-between;
   display: flex;
 }
-.calender-actions button {
+.calender-actions a {
   margin: var(--spacing);
   color: var(--background);
   background-color: var(--highlight);
@@ -615,11 +616,7 @@ footer {
   border: none;
   border-radius: 2px;
 }
-.calender-actions button:hover {
+.calender-actions a:hover {
   background-color: var(--secondary);
-}
-.dialog-actions .save {
-  background: var(--highlight);
-  font-weight: 700;
 }
 /* #endregion */

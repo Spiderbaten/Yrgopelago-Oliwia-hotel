@@ -3,20 +3,51 @@ require_once __DIR__ . '/database/db.php';
 
 $rooms = $pdo->query("SELECT * FROM rooms ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 
+//defalut värden
 $tomorrow = date('Y-m-d', strtotime('+1 day'));
+$arrive = $tomorrow;
+$depart = date('Y-m-d', strtotime('+8 days'));
+$mode = 'arrive';
 
-$arrive = $_GET['arrive'] ?? $tomorrow;
-$depart = $_GET['depart'] ?? date('Y-m-d', strtotime('+8 days'));
-$mode = $_GET['mode'] ?? 'arrive';
+if (isset($_GET['arrive']) && strtotime($_GET['arrive'])) {
+    $arrive = date('Y-m-d', strtotime($_GET['arrive']));
+}
+if (isset($_GET['depart']) && strtotime($_GET['depart'])) {
+    $depart = date('Y-m-d', strtotime($_GET['depart']));
+}
+if (isset($_GET['mode']) && $_GET['mode'] == 'depart') {
+    $mode = 'depart';
+}
 
-$month = $_GET['month'] ?? date('Y-m-01', strtotime($arrive));
+if ($mode == 'arrive') {
+    $picked = $arrive;
+} else {
+    $picked = $depart;
+}
+if (isset($_GET['picked']) && strtotime($_GET['picked'])) {
+    $picked = date('Y-m-d', strtotime($_GET['picked']));
+}
+
+$saveArrive = $arrive;
+$saveDepart = $depart;
+if ($mode == 'arrive') {
+    $saveArrive = $picked;
+} else {
+    $saveDepart = $picked;
+}
+if ($saveDepart <= $saveArrive) {
+    $saveDepart = date('Y-m-d', strtotime($saveArrive . ' +1 day'));
+}
+
+$month = date('Y-m-01', strtotime($picked));
+if (isset($_GET['month']) && strtotime($_GET['month'])) {
+    $month = date('Y-m-01', strtotime($_GET['month']));
+}
 
 $days = date('t', strtotime($month));
-$start = date('w', strtotime($month));
-
+$start = date('N', strtotime($month));
 $previous = date('Y-m-01', strtotime($month . ' -1 month'));
 $next = date('Y-m-01', strtotime($month . ' +1 month'));
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,11 +57,9 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
     <title>Book a Stay | Calypso Clove</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
 </head>
-
 
 <body class="booking-page">
     <section class="booking-property">
@@ -40,81 +69,69 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
         <p>Seraya Island, Indian Ocean</p>
     </section>
 
-<div class="date-bar">
-    <div class="date-bar-inner">
-        <p class="date-caption">Choose your stay dates</p>
-        <button class="date-button" type="button" onclick="openCalender('arrive')" >Check-in <?= $arrive ?> </button>
-        <button class="date-button" type="button" onclick="openCalender('depart')" > Check-out <?= $depart ?> </button>
-    </div>
-</div>
-
-<div class="calendar" id="calendar">
-            <h3><?= date('F Y', strtotime($month)) ?></h3>
-
-
-    <form class="months" method="GET">
-        <button name="month" value="<?= $previous ?>">⬅ Previous</button>
-        <button name="month" value="<?= $next ?>">Next ➡</button>
-    </form>
-
-    <div class="calendar-grid">
-
-       <p>Mon</p>
-        <p>Tue</p>
-        <p>Wed</p>
-        <p>Thu</p>
-        <p>Fri</p>
-        <p>Sat</p>
-        <p>Sun</p>
-
-        <?php  
-
-         for ($i = 1; $i < $start; $i++): ?>
-            <span></span>
-        <?php endfor;
-
-         for ($day = 1; $day <= $days; $day++) {
-
-        $date = date('Y-m-d', strtotime($month . ' +' . ($day - 1) . ' days'));
-        
-        if ($date == $arrive || $date == $depart) {
-            $class = 'selected';
-        } elseif ($date > $arrive && $date < $depart) {
-            $class = 'in-stay';
-        } else {
-            $class = '';
-        }
-
-        if ($mode == 'arrive') {
-            $newArrive = $date;
-            $newDepart = $depart;
-            $newMode = 'depart';
-        } else {
-            $newArrive = $arrive;
-            $newDepart = $date;
-            $newMode = 'arrive';
-        }
-
-            if (($mode == 'arrive' && $date < $tomorrow) ||
-                ($mode == 'depart' && $date <= $arrive)) {
-                echo "<span class='disabled'>$day</span>";
-            } else {
-                echo "<a class='$class' href='?arrive=$newArrive&depart=$newDepart&mode=$newMode&month=$month#calendar'>$day</a>";
-            }
-            }
-    ?>
-
+    <div class="date-bar">
+        <div class="date-bar-inner">
+            <p class="date-caption">Choose your stay dates</p>
+            <a class="date-button" href="?mode=arrive&arrive=<?= $arrive ?>&depart=<?= $depart ?>#calendar">Check-in <?= $arrive ?></a>
+            <a class="date-button" href="?mode=depart&arrive=<?= $arrive ?>&depart=<?= $depart ?>#calendar">Check-out <?= $depart ?></a>
+        </div>
     </div>
 
-        <p class="checkin-time" >Check-in at 11:00 · Check-out at 15:00</p>
+<div class="calendar" id="calendar"
+    <?php if (isset($_GET['mode'])): ?>
+        style="display:block"
+    <?php endif; ?>
 
-        <div class="calender-actions">
-            <button type="button" id="cancel">Cancel</button>
-            <button type="button" id="save">Save details</button>
+        <h3><?= date('F Y', strtotime($month)) ?></h3>
+
+        <form class="months" method="GET" action="#calendar">
+            <input type="hidden" name="arrive" value="<?= $arrive ?>">
+            <input type="hidden" name="depart" value="<?= $depart ?>">
+            <input type="hidden" name="mode" value="<?= $mode ?>">
+            <input type="hidden" name="picked" value="<?= $picked ?>">
+
+            <button name="month" value="<?= $previous ?>">⬅ Previous</button>
+            <button name="month" value="<?= $next ?>">Next ➡</button>
+        </form>
+
+        <div class="calendar-grid">
+            <p>Mon</p>
+            <p>Tue</p>
+            <p>Wed</p>
+            <p>Thu</p>
+            <p>Fri</p>
+            <p>Sat</p>
+            <p>Sun</p>
+
+            <?php for ($i = 1; $i < $start; $i++): ?>
+                <span></span>
+            <?php endfor; 
+
+            for ($day = 1; $day <= $days; $day++) :
+                $date = date('Y-m-d', strtotime($month . ' +' . ($day - 1) . ' days'));
+
+                $class = '';
+                if ($date == $saveArrive || $date == $saveDepart) {
+                    $class = 'selected';
+                } elseif ($date > $saveArrive && $date < $saveDepart) {
+                    $class = 'in-stay';
+                }
+
+                if (($mode == 'arrive' && $date < $tomorrow) || ($mode == 'depart' && $date <= $arrive)): ?>
+                    <span class="disabled <?= $class ?>"><?= $day ?></span>
+                <?php else: ?>
+                    <a class="<?= $class ?>" href="?mode=<?= $mode ?>&arrive=<?= $arrive ?>&depart=<?= $depart ?>&picked=<?= $date ?>&month=<?= $month ?>#calendar"><?= $day ?></a>
+                <?php endif; 
+             endfor; ?>
         </div>
 
+        <p class="checkin-time">Check-in at 11:00 · Check-out at 15:00</p>
+
+        <div class="calender-actions">
+            <a href="?arrive=<?= $arrive ?>&depart=<?= $depart ?>">Cancel</a>
+            <a href="?arrive=<?= $saveArrive ?>&depart=<?= $saveDepart ?>">Save details</a>
+        </div>
     </div>
-</div>
 
     <main class="booking-main">
         <div class="booking-heading">
@@ -138,7 +155,6 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
                     <div class="room-info">
                         <p class="booking-label">1 GUEST · SINGLE ROOM</p>
                         <h3><?= $room['name'] ?> Room</h3>
-                        
                         <p><?= $room['roomText'] ?></p>
                         <p class="package-note">Stay & Spa Package · Includes spa access with your room.</p>
                     </div>
@@ -153,9 +169,6 @@ $next = date('Y-m-01', strtotime($month . ' +1 month'));
         </div>
     </main>
 
-<script src="javascript.js"></script>
-
-<?php require('footer.php') ?>
-
+    <?php require('footer.php') ?>
 </body>
 </html>
